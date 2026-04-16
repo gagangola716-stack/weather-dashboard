@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <title>Weather app</title>
+</head>
+
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="container-md">
+                <a class="navbar-brand" href="#">
+                    <img src="./assets/images/logo.svg" alt="logo">
+                </a>
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img class="unit-icon me-2 mb-1" src="./assets/images/icon-units.svg" alt="">
+                        Units
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end p-1">
+                        <li><a class="dropdown-item mb-1" href="#">Switch to Imperial</a></li>
+                        <li class="dropdown mb-1">Temperature</li>
+                        <li class="flex-container"><a class="dropdown-item mb-1" href="#">Celsius (°C) <img
+                                    src="./assets/images/icon-checkmark.svg" alt=""></a></li>
+                        <li class="dropdown-2 mb-1">Fahrenheit (°F)</li>
+                        <hr class="dropdown-divider">
+                        <li class="dropdown mb-1">Wind Speed</li>
+                        <li class="flex-container"><a class="dropdown-item mb-1" href="#">km/h <img
+                                    src="./assets/images/icon-checkmark.svg" alt=""></a></li>
+                        <li class="dropdown-2 mb-1">mph</li>
+                        <hr class="dropdown-divider">
+                        <li class="dropdown mb-1">Precipitation</li>
+                        <li class="flex-container"><a class="dropdown-item mb-1" href="#">Millimeters (mm) <img
+                                    src="./assets/images/icon-checkmark.svg" alt=""></a></li>
+                        <li class="dropdown-2 mb-1">Inches (in)</li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1>How's the sky looking today?</h1>
+    </div>
+
+    <div class="container">
+        <div>
+            <div class="input-group mb-3 mt-5 d-flex justify-content-center gap-3">
+                <div>
+                    <input type="text" class="form-control" placeholder="Search for a place..." id="city-input"
+                        autocomplete="off">
+                    <div class="div-container">
+                        <div class="state-container" id="states">
+                            <ul class="state-list">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="search-inprogress-container" id="inprogress">
+                        <ul class="progress">
+                            <li class="state-name" type="none"><img src="./assets/images/icon-loading.svg" alt="">Search
+                                in progress</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="btn" type="button" id="search-button">Search</button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="weather-container">
+            <div class="parent p-2 w-100">
+                <div class="container text-center">
+                    <div class="row">
+                        <!-- <div class="col-sm-12">
+                            <img class="large-img" src="./assets/images/bg-today-large.svg" alt="">
+                            <div class="display-weather">
+                                <div class="result">
+                                    <h4>Delhi, India</h4>
+                                    <p>Sunday, April 12,2026</p>
+                                </div>
+                                <div class="digree d-flex">
+                                    <div>
+                                        <img class="sun" src="./assets/images/icon-sunny.webp" alt="">
+                                    </div>
+                                    <div>
+                                        <span><h2>20°</h2></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="col-md-12 main-img-container">
+                            <div class="content-bg">
+                                <div class="display">
+                                    <div class="display-content">
+                                        <div class="display-city">
+                                            <span class="state-txt">Delhi</span> , India
+                                        </div>
+                                        <div class="display-date">
+                                            Sunday, April 19,2026
+                                        </div>
+                                    </div>
+                                    <div class="weather-persent">
+                                        <div>
+                                            <img src="./assets/images/icon-sunny.webp" alt="" class="display-img">
+                                        </div>
+                                        <div id="temperature">
+                                            20°C
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="show-data row row-cols-1 row-cols-sm-2 row-cols-md-4">
+                        <div class="col">
+                            <div class="data-name">Temperature</div>
+                            <div class="number-data" id="temperature-value-txt">18°</div>
+                        </div>
+                        <div class="col">
+                            <div class="data-name">Humidity</div>
+                            <div class="number-data" id="humidity-value-txt">46%</div>
+                        </div>
+                        <div class="col">
+                            <div class="data-name">Wind </div>
+                            <div class="number-data" id="wind-value-txt">14 km/h</div>
+                        </div>
+                        <div class="col">
+                            <div class="data-name">Precipitation</div>
+                            <div class="number-data" id="precipitation-value-txt">0 mm</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h5>Daily Forecast</h5>
+                <div class="days-forecast row row-cols-1 row-cols-sm-2 row-cols-lg-7">
+                    <div class="day-forecast">
+                        Tue
+                        <div><img class="forecast-img" src="./assets/images/icon-fog.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Wed
+                        <div><img class="forecast-img" src="./assets/images/icon-overcast.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Thu
+                        <div><img class="forecast-img" src="./assets/images/icon-rain.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Fri
+                        <div><img class="forecast-img" src="./assets/images/icon-snow.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Sat
+                        <div><img class="forecast-img" src="./assets/images/icon-storm.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Sun
+                        <div><img class="forecast-img" src="./assets/images/icon-sunny.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                    <div class="day-forecast">
+                        Mon
+                        <div><img class="forecast-img" src="./assets/images/icon-partly-cloudy.webp" alt=""></div>
+                        <div class="percent">
+                            <div class="persent-number">20°</div>
+                            <div class="persent-number">14°</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="data p-2 flex-shrink-1">
+                <div class="weaks-head">
+                    <div>
+                        <h5>Hourly forecast</h5>
+                    </div>
+                    <div class="weak-days" id="daysDropdown">
+                        <div class="dropdown">
+                            <button class="btn weaks-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Sunday
+                            </button>
+                            <div class="all-dropdown">
+                                <ul class="dropdown-menu dropdown-menu-end p-1 show" data-bs-popper="static">
+                                    <li><a class="dropdown-item" href="#">Monday</a></li>
+                                    <li><a class="dropdown-item" href="#">Tuesday</a></li>
+                                    <li><a class="dropdown-item" href="#">Wednesday</a></li>
+                                    <li><a class="dropdown-item" href="#">Thursday</a></li>
+                                    <li><a class="dropdown-item" href="#">Friday</a></li>
+                                    <li><a class="dropdown-item" href="#">Saturday</a></li>
+                                    <li><a class="dropdown-item" href="#">Sunday</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="forecast-container" id="hourlyForecast">
+                    <ul class="forecast-list">
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-overcast.webp" alt="">3 PM
+                                </li>
+                            </div>
+                            <div>
+                                20°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-partly-cloudy.webp" alt="">4
+                                    PM</li>
+                            </div>
+                            <div>
+                                20°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-sunny.webp" alt="">5 PM</li>
+                            </div>
+                            <div>
+                                20°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-overcast.webp" alt="">6 PM
+                                </li>
+                            </div>
+                            <div>
+                                19°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-rain.webp" alt="">7 PM</li>
+                            </div>
+                            <div>
+                                18°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-fog.webp" alt="">8 PM</li>
+                            </div>
+                            <div>
+                                18°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-rain.webp" alt="">9 PM</li>
+                            </div>
+                            <div>
+                                17°
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div>
+                                <li class="time" type="none"><img src="./assets/images/icon-overcast.webp" alt="">10 PM
+                                </li>
+                            </div>
+                            <div>
+                                17°
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="./JS/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
